@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a film space">
+
+<defs>
+  <linearGradient id="h2wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1118"/><stop offset="1" stop-color="#1a2a36"/></linearGradient>
+  <linearGradient id="h2floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16212b"/><stop offset="1" stop-color="#0a1016"/></linearGradient>
+  <radialGradient id="h2glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#E9A75B" stop-opacity=".85"/><stop offset=".45" stop-color="#E9A75B" stop-opacity=".25"/><stop offset="1" stop-color="#E9A75B" stop-opacity="0"/></radialGradient>
+  <radialGradient id="h2glow2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#4FA6A0" stop-opacity=".8"/><stop offset="1" stop-color="#4FA6A0" stop-opacity="0"/></radialGradient>
+  <linearGradient id="h2beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9A75B" stop-opacity=".55"/><stop offset="1" stop-color="#E9A75B" stop-opacity="0"/></linearGradient>
+  <linearGradient id="h2beam2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4FA6A0" stop-opacity=".5"/><stop offset="1" stop-color="#4FA6A0" stop-opacity="0"/></linearGradient>
+  <radialGradient id="h2vig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient>
+  <filter id="h2blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="h2grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter>
+</defs>
+<g >
+  
+  <g transform=" "><rect width="1600" height="900" fill="url(#h2wall)"/>
+    <rect y="594" width="1600" height="306" fill="url(#h2floor)"/>
+    <rect x="480" y="234" width="640" height="360" fill="#1d7a55" opacity=".85"/>
+    <rect x="80" y="63" width="1440" height="9" rx="4" fill="#2a3641"/><rect x="80" y="81" width="1440" height="6" fill="#202a33"/>
+    <g><polygon points="274,144 302,144 498,702 198,702" fill="url(#h2beam)"/><rect x="262" y="108" width="52" height="34" rx="6" fill="#151c23"/><circle cx="288" cy="144" r="9" fill="#fff4d6"/></g><g><polygon points="594,144 622,144 718,702 418,702" fill="url(#h2beam2)"/><rect x="582" y="108" width="52" height="34" rx="6" fill="#151c23"/><circle cx="608" cy="144" r="9" fill="#fff4d6"/></g><g><polygon points="914,144 942,144 1118,702 818,702" fill="url(#h2beam)"/><rect x="902" y="108" width="52" height="34" rx="6" fill="#151c23"/><circle cx="928" cy="144" r="9" fill="#fff4d6"/></g><g><polygon points="1266,144 1294,144 1360,702 1060,702" fill="url(#h2beam2)"/><rect x="1254" y="108" width="52" height="34" rx="6" fill="#151c23"/><circle cx="1280" cy="144" r="9" fill="#fff4d6"/></g>
+    <ellipse cx="800" cy="720" rx="640" ry="63" fill="url(#h2glow)" opacity=".6"/>
+    <g transform="translate(672 630)">
+      <rect x="-110" y="60" width="220" height="24" rx="6" fill="#10161c"/>
+      <circle cx="-80" cy="100" r="18" fill="#0a0e12"/><circle cx="80" cy="100" r="18" fill="#0a0e12"/>
+      <rect x="-20" y="-6" width="40" height="66" fill="#161d24"/>
+      <rect x="-90" y="-66" width="150" height="70" rx="8" fill="#1b242c"/>
+      <rect x="60" y="-52" width="60" height="42" rx="5" fill="#0d1318"/><circle cx="124" cy="-31" r="18" fill="#26465a"/>
+    </g>
+    <g transform="translate(1200 702)" fill="#10161c"><rect x="-26" y="-70" width="52" height="8"/><rect x="-26" y="-70" width="8" height="70"/><rect x="18" y="-70" width="8" height="70"/><rect x="-26" y="-30" width="52" height="24" fill="#E9A75B"/></g></g>
+</g>
+<rect width="1600" height="900" fill="url(#h2vig)"/>
+<rect width="1600" height="900" filter="url(#h2grain)" opacity=".07"/>
+</svg>

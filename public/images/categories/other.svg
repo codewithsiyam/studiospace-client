@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration of a loft space">
+
+<defs>
+  <linearGradient id="cwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e1d1"/><stop offset="1" stop-color="#f5efe3"/></linearGradient>
+  <linearGradient id="cfloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb994"/><stop offset="1" stop-color="#a88f65"/></linearGradient>
+  <radialGradient id="cglow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff0c8" stop-opacity=".85"/><stop offset=".45" stop-color="#fff0c8" stop-opacity=".25"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="cglow2" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".8"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  <linearGradient id="cbeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c8" stop-opacity=".55"/><stop offset="1" stop-color="#fff0c8" stop-opacity="0"/></linearGradient>
+  <linearGradient id="cbeam2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".5"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>
+  <radialGradient id="cvig" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.22"/></radialGradient>
+  <filter id="cblur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="18"/></filter>
+  <filter id="cgrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter>
+</defs>
+<g >
+  
+  <g transform=" "><rect width="1200" height="900" fill="url(#cwall)"/>
+    <path d="M222 558 V270 a90 90 0 0 1 180 0 V558Z" fill="#fdf6e3"/><path d="M222 558 V270 a90 90 0 0 1 180 0 V558Z" fill="none" stroke="#3b2f26" stroke-width="8"/><path d="M312 180 V558" stroke="#3b2f26" stroke-width="5"/><path d="M510 558 V270 a90 90 0 0 1 180 0 V558Z" fill="#fdf6e3"/><path d="M510 558 V270 a90 90 0 0 1 180 0 V558Z" fill="none" stroke="#3b2f26" stroke-width="8"/><path d="M600 180 V558" stroke="#3b2f26" stroke-width="5"/><path d="M798 558 V270 a90 90 0 0 1 180 0 V558Z" fill="#fdf6e3"/><path d="M798 558 V270 a90 90 0 0 1 180 0 V558Z" fill="none" stroke="#3b2f26" stroke-width="8"/><path d="M888 180 V558" stroke="#3b2f26" stroke-width="5"/>
+    <polygon points="240,558 960,558 1152,900 48,900" fill="url(#cbeam)" opacity=".6"/>
+    <rect y="558" width="1200" height="342" fill="url(#cfloor)" opacity=".85"/>
+    <rect x="360" y="594" width="480" height="153" rx="30" fill="#2d4a55"/>
+    <rect x="360" y="558" width="480" height="72" rx="26" fill="#2d4a55" opacity=".85"/>
+    <g transform="translate(120 558)"><rect x="-26" y="60" width="52" height="70" rx="8" fill="#8a5a3c"/><ellipse cx="0" cy="10" rx="18" ry="70" fill="#3f7a52" transform="rotate(-70 0 60)"/><ellipse cx="0" cy="10" rx="18" ry="70" fill="#3f7a52" transform="rotate(-30 0 60)"/><ellipse cx="0" cy="10" rx="18" ry="70" fill="#3f7a52" transform="rotate(0 0 60)"/><ellipse cx="0" cy="10" rx="18" ry="70" fill="#3f7a52" transform="rotate(30 0 60)"/><ellipse cx="0" cy="10" rx="18" ry="70" fill="#3f7a52" transform="rotate(70 0 60)"/></g>
+    <g transform="translate(1080 558)"><rect x="-26" y="60" width="52" height="70" rx="8" fill="#c7b28f"/><ellipse cx="0" cy="10" rx="16" ry="62" fill="#4a8a5d" transform="rotate(-60 0 60)"/><ellipse cx="0" cy="10" rx="16" ry="62" fill="#4a8a5d" transform="rotate(-20 0 60)"/><ellipse cx="0" cy="10" rx="16" ry="62" fill="#4a8a5d" transform="rotate(20 0 60)"/><ellipse cx="0" cy="10" rx="16" ry="62" fill="#4a8a5d" transform="rotate(60 0 60)"/></g></g>
+</g>
+<rect width="1200" height="900" fill="url(#cvig)"/>
+<rect width="1200" height="900" filter="url(#cgrain)" opacity=".07"/>
+</svg>
