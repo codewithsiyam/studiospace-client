@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { SlidersHorizontal } from "lucide-react";
@@ -119,12 +119,14 @@ function FilterForm({ onApplied, formId }: { onApplied?: () => void; formId: str
 
 export function StudioFilters({ activeCount }: { activeCount: number }) {
   const [open, setOpen] = useState(false);
+  const sp = useSearchParams();
+  const formKey = FILTER_KEYS.map((k) => sp.get(k) ?? "").join("|");
   return (
     <>
       <aside className="hidden lg:block" aria-label="Filters">
         <div className="sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-2xl border bg-surface p-5 no-scrollbar">
           <h2 className="mb-5 !text-2xl">Filters</h2>
-          <FilterForm formId="d" />
+          <FilterForm key={formKey} formId="d" />
         </div>
       </aside>
       <div className="lg:hidden">
@@ -134,7 +136,7 @@ export function StudioFilters({ activeCount }: { activeCount: number }) {
           </DialogTrigger>
           <DialogContent>
             <DialogTitle>Filters</DialogTitle>
-            <div className="mt-5"><FilterForm formId="m" onApplied={() => setOpen(false)} /></div>
+            <div className="mt-5"><FilterForm key={formKey} formId="m" onApplied={() => setOpen(false)} /></div>
             <DialogClose className="sr-only">Close filters</DialogClose>
           </DialogContent>
         </Dialog>

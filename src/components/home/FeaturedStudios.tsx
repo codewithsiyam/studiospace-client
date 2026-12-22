@@ -1,4 +1,4 @@
-import Link from "next/link";
+﻿import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/common/EmptyState";
@@ -28,7 +28,7 @@ export async function FeaturedStudios() {
         />
         <span id="featured-heading" className="sr-only">Featured studios</span>
         {failed ? (
-          <EmptyState icon={AlertTriangle} title="Studios are taking a moment to load" description={process.env.NODE_ENV !== "production" ? `${reason} Start the server (npm run dev in studiospace-server) and make sure MongoDB is running, then refresh.` : "The StudioSpace API did not respond. If the server was asleep, refresh in a few seconds."} actions={<Button asChild variant="outline"><Link href="/">Refresh</Link></Button>} />
+          <EmptyState icon={AlertTriangle} title="Studios are taking a moment to load" description={process.env.NODE_ENV !== "production" ? `${reason} Start the API (npm run dev in studiospace-server), confirm MongoDB is connected, then refresh.` : "The StudioSpace API did not respond. If the server was asleep, refresh in a few seconds."} actions={<><Button asChild variant="outline"><Link href="/">Try again</Link></Button><Button asChild variant="ghost"><Link href="/studios">Browse studios</Link></Button></>} />
         ) : studios.length === 0 ? (
           <EmptyState title="No studios listed yet" description="Be the first host on StudioSpace." actions={<Button asChild><Link href="/add-studio">Add a studio</Link></Button>} />
         ) : (

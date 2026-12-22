@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
 import Link from "next/link";
 import { Pencil, ShieldAlert, Users } from "lucide-react";
@@ -30,7 +30,7 @@ export function StudioBookingSidebar({ studio }: { studio: StudioDetail }) {
             <div className="flex justify-between"><dt className="flex items-center gap-1.5 text-muted-foreground"><Users className="size-4" aria-hidden />Capacity</dt><dd className="font-medium">Up to {studio.maxCapacity}</dd></div>
           </dl>
           <div className="mt-6">{action}</div>
-          <p className="mt-3 text-center text-xs text-muted-foreground">{isOwner ? "This is your studio." : "Free to request. The host confirms before the slot is yours."}</p>
+          <p className="mt-3 text-center text-xs text-muted-foreground">{isOwner ? "This is your studio." : "Free to request. No payment collected now. The host confirms before the slot is yours."}</p>
           {studio.status !== "active" && <p className="mt-3 flex items-center gap-2 text-sm text-warning"><ShieldAlert className="size-4" aria-hidden />This listing is not accepting new bookings.</p>}
         </div>
       </aside>

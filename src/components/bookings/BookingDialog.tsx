@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -32,6 +32,8 @@ export function BookingDialog({ studio, open, onOpenChange }: { studio: Pick<Stu
   const start = useMemo(() => (date && hour !== null ? new Date(date.getFullYear(), date.getMonth(), date.getDate(), hour) : null), [date, hour]);
   const end = start ? addHours(start, duration) : null;
   const conflict = start && end ? slots.some((s) => new Date(s.startAt) < end && new Date(s.endAt) > start) : false;
+  const pastStart = start ? start.getTime() <= Date.now() : false;
+  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -40,8 +42,9 @@ export function BookingDialog({ studio, open, onOpenChange }: { studio: Pick<Stu
     const guests = Number(attendees);
     if (!Number.isInteger(guests) || guests < 1) next.attendees = "Enter at least 1 person.";
     else if (guests > studio.maxCapacity) next.attendees = `This studio fits up to ${studio.maxCapacity} people.`;
-    if (purpose.trim().length < 3) next.purpose = "Tell the host briefly what you plan to do.";
+    if (purpose.trim().length < 3) next.purpose = "Tell the host briefly what you plan to do (at least 3 characters).";
     if (conflict) next.slot = "That time overlaps a confirmed booking. Choose another slot.";
+    if (pastStart) next.slot = "That start time has already passed. Pick a later slot.";
     setErrors(next);
     if (Object.keys(next).length || !start || !end) return;
 
@@ -49,7 +52,7 @@ export function BookingDialog({ studio, open, onOpenChange }: { studio: Pick<Stu
     try {
       await apiFetch("/bookings", {
         method: "POST",
-        body: { studioId: studio.id, startAt: start.toISOString(), endAt: end.toISOString(), timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone, attendees: guests, purpose: purpose.trim() },
+        body: { studioId: studio.id, startAt: start.toISOString(), endAt: end.toISOString(), timeZone, attendees: guests, purpose: purpose.trim() },
       });
       toast.success("Request sent. It stays Pending until the host confirms.");
       onOpenChange(false);
@@ -103,13 +106,13 @@ export function BookingDialog({ studio, open, onOpenChange }: { studio: Pick<Stu
             <div>
               <Label htmlFor="b-purpose">What will you be doing?</Label>
               <Textarea id="b-purpose" className="mt-2 min-h-24" maxLength={500} value={purpose} onChange={(e) => setPurpose(e.target.value)} placeholder="For example: two-hour product shoot with a small crew" aria-invalid={Boolean(errors.purpose)} />
-              {errors.purpose && <p className="mt-1.5 text-xs text-danger" role="alert">{errors.purpose}</p>}
+              <div className="mt-1 flex justify-between text-xs text-muted-foreground"><span>{errors.purpose ? <span className="text-danger" role="alert">{errors.purpose}</span> : "A short note helps the host approve faster."}</span><span>{purpose.trim().length}/500</span></div>
             </div>
 
-            {start && end && <p className="rounded-lg bg-muted px-4 py-3 text-sm"><strong>Your request:</strong> {formatRange(start.toISOString(), end.toISOString())} <span className="text-muted-foreground">({format(start, "zzz")})</span></p>}
+            {start && end && <p className="rounded-lg bg-muted px-4 py-3 text-sm"><strong>Your request:</strong> {formatRange(start.toISOString(), end.toISOString())} <span className="text-muted-foreground">({format(start, "zzz")}, {timeZone})</span></p>}
             <PriceBreakdown hourlyRate={studio.hourlyRate} hours={start ? duration : 0} securityDeposit={studio.securityDeposit} />
 
-            <Button type="submit" size="lg" className="w-full" loading={submitting} disabled={conflict}>Send booking request</Button>
+            <Button type="submit" size="lg" className="w-full" loading={submitting} disabled={conflict || pastStart}>Send booking request</Button>
           </form>
         )}
       </DialogContent>
