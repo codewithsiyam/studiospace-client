@@ -12,10 +12,10 @@ import { cn } from "@/lib/utils";
 
 export function StudioCard({ studio, priority }: { studio: Studio; priority?: boolean }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-surface transition-shadow hover:shadow-lg">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border bg-surface transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
       <div className="relative">
         <Link href={`/studios/${studio.id}`} tabIndex={-1} aria-hidden>
-          <SmartImage src={studio.imageUrl} alt="" priority={priority} wrapperClassName="aspect-[4/3]" className="transition-transform duration-500 group-hover:scale-[1.03]" />
+          <SmartImage src={studio.imageUrl} alt="" priority={priority} wrapperClassName="aspect-[4/3]" className="transition-transform duration-500 group-hover:scale-105" />
         </Link>
         <Badge className="absolute left-3 top-3 border-transparent bg-background/90 text-foreground backdrop-blur">{categoryLabel(studio.category)}</Badge>
         <WishlistButton studioId={studio.id} title={studio.title} className="absolute right-3 top-3" />
