@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { CalendarCheck, CalendarClock, Inbox, MapPin, Star, Users } from "lucide-react";
+import { CalendarCheck, CalendarClock, FileDown, Inbox, MapPin, Star, Users } from "lucide-react";
 import { toast } from "sonner";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
@@ -18,6 +18,32 @@ import type { Booking, BookingStatus } from "@/types/booking";
 type Mode = "guest" | "host";
 type Action = "cancel" | "decline" | "hostCancel";
 const FILTERS: ("All" | BookingStatus)[] = ["All", "Pending", "Confirmed", "Completed", "Cancelled"];
+
+function printReceipt(b: Booking) {
+  const win = window.open("", "_blank", "width=720,height=800");
+  if (!win) {
+    toast.error("Please allow pop-ups to download the receipt");
+    return;
+  }
+  const html = `<!doctype html><html><head><title>StudioSpace Receipt - ${b.id}</title>
+  <style>body{font-family:system-ui,sans-serif;padding:40px;color:#111;max-width:640px;margin:auto}
+  h1{font-size:22px;margin:0 0 4px} .muted{color:#666;font-size:13px}
+  .box{border:1px solid #ddd;border-radius:10px;padding:20px;margin-top:20px}
+  .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
+  .row:last-child{border-bottom:none;font-weight:700;font-size:16px}</style></head>
+  <body><h1>StudioSpace Booking Receipt</h1><p class="muted">Booking ID: ${b.id} • Status: ${b.status}</p>
+  <div class="box">
+  <div class="row"><span>Studio</span><span>${b.studioTitle}</span></div>
+  <div class="row"><span>Location</span><span>${b.studioCity}</span></div>
+  <div class="row"><span>When</span><span>${formatRange(b.startAt, b.endAt)}</span></div>
+  <div class="row"><span>Duration</span><span>${formatDuration(b.durationHours)}</span></div>
+  <div class="row"><span>Estimated Total</span><span>${formatCurrency(b.estimatedTotal)}</span></div>
+  </div></body></html>`;
+  win.document.write(html);
+  win.document.close();
+  win.focus();
+  win.print();
+}
 
 const COPY: Record<Action, { title: string; body: string; confirm: string }> = {
   cancel: { title: "Cancel this booking request?", body: "The host will no longer see it as a pending request. You can send a new request later.", confirm: "Cancel booking" },
@@ -130,6 +156,11 @@ export function BookingsView({ mode }: { mode: Mode }) {
                 </ol>
               </details>
               <div className="flex flex-wrap gap-2">
+                {(b.status === "Confirmed" || b.status === "Completed") && (
+                  <Button variant="outline" size="sm" onClick={() => printReceipt(b)}>
+                    <FileDown aria-hidden />Download Receipt
+                  </Button>
+                )}
                 {b.permissions.canReview && <Link href={`/studios/${b.studioId}#reviews`} className={buttonVariants({ variant: "outline", size: "sm" })}><Star />Leave a review</Link>}
                 {mode === "guest" && b.permissions.canCancel && <Button variant="outline" size="sm" className="text-danger" onClick={() => setPending({ booking: b, action: "cancel" })}>Cancel booking</Button>}
                 {mode === "host" && b.permissions.canConfirm && <Button size="sm" loading={busyId === b.id} onClick={() => void run(b, "Confirmed", "Booking confirmed")}>Confirm</Button>}
