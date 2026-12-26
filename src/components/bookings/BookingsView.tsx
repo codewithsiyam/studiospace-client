@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { CalendarCheck, CalendarClock, FileDown, Inbox, MapPin, Star, Users } from "lucide-react";
+import { jsPDF } from "jspdf";
 import { toast } from "sonner";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/common/ConfirmDialog";
@@ -19,30 +20,57 @@ type Mode = "guest" | "host";
 type Action = "cancel" | "decline" | "hostCancel";
 const FILTERS: ("All" | BookingStatus)[] = ["All", "Pending", "Confirmed", "Completed", "Cancelled"];
 
-function printReceipt(b: Booking) {
-  const win = window.open("", "_blank", "width=720,height=800");
-  if (!win) {
-    toast.error("Please allow pop-ups to download the receipt");
-    return;
+function downloadReceipt(b: Booking) {
+  try {
+    const doc = new jsPDF();
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const margin = 20;
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(22);
+    doc.text("StudioSpace Booking Receipt", margin, margin);
+
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(11);
+    doc.setTextColor(100, 100, 100);
+    doc.text(`Booking ID: ${b.id}  •  Status: ${b.status}`, margin, margin + 10);
+
+    let y = margin + 30;
+
+    const rows = [
+      ["Studio", b.studioTitle],
+      ["Location", b.studioCity],
+      ["When", formatRange(b.startAt, b.endAt)],
+      ["Duration", formatDuration(b.durationHours)],
+      ["Estimated Total", formatCurrency(b.estimatedTotal)],
+    ];
+
+    doc.setFont("helvetica", "bold");
+    doc.setTextColor(30, 30, 30);
+    rows.forEach(([label, value]) => {
+      doc.setFontSize(12);
+      doc.text(label, margin, y);
+      doc.setFont("helvetica", "normal");
+      const textWidth = doc.getTextWidth(value);
+      doc.text(value, pageWidth - margin - textWidth, y);
+      y += 12;
+    });
+
+    y += 10;
+
+    doc.setFontSize(10);
+    doc.setTextColor(100, 100, 100);
+    doc.text(`Requested on ${formatDate(b.createdAt)}. No payment is collected on StudioSpace.`, margin, y);
+    y += 8;
+    doc.text(`Guest: ${b.guestName}`, margin, y);
+    y += 8;
+    doc.text(`Host: ${b.ownerName}`, margin, y);
+
+    doc.save(`studiospace-receipt-${b.id}.pdf`);
+    toast.success("Receipt downloaded");
+  } catch {
+    toast.error("Could not generate receipt. Please try again.");
   }
-  const html = `<!doctype html><html><head><title>StudioSpace Receipt - ${b.id}</title>
-  <style>body{font-family:system-ui,sans-serif;padding:40px;color:#111;max-width:640px;margin:auto}
-  h1{font-size:22px;margin:0 0 4px} .muted{color:#666;font-size:13px}
-  .box{border:1px solid #ddd;border-radius:10px;padding:20px;margin-top:20px}
-  .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
-  .row:last-child{border-bottom:none;font-weight:700;font-size:16px}</style></head>
-  <body><h1>StudioSpace Booking Receipt</h1><p class="muted">Booking ID: ${b.id} • Status: ${b.status}</p>
-  <div class="box">
-  <div class="row"><span>Studio</span><span>${b.studioTitle}</span></div>
-  <div class="row"><span>Location</span><span>${b.studioCity}</span></div>
-  <div class="row"><span>When</span><span>${formatRange(b.startAt, b.endAt)}</span></div>
-  <div class="row"><span>Duration</span><span>${formatDuration(b.durationHours)}</span></div>
-  <div class="row"><span>Estimated Total</span><span>${formatCurrency(b.estimatedTotal)}</span></div>
-  </div></body></html>`;
-  win.document.write(html);
-  win.document.close();
-  win.focus();
-  win.print();
 }
 
 const COPY: Record<Action, { title: string; body: string; confirm: string }> = {
@@ -157,7 +185,7 @@ export function BookingsView({ mode }: { mode: Mode }) {
               </details>
               <div className="flex flex-wrap gap-2">
                 {(b.status === "Confirmed" || b.status === "Completed") && (
-                  <Button variant="outline" size="sm" onClick={() => printReceipt(b)}>
+                  <Button variant="outline" size="sm" onClick={() => downloadReceipt(b)}>
                     <FileDown aria-hidden />Download Receipt
                   </Button>
                 )}
