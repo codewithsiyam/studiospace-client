@@ -3,8 +3,9 @@
 **Find your space. Create your vision.**
 Peer-to-peer marketplace for creative studios: photo studios, sound stages, podcast lounges, music suites and art workshops.
 
-- Live site: `https://<add-your-vercel-url>.vercel.app` (fill in after deploying; not deployed from this package)
-- Server repository (Express API): `studiospace-server`
+- Live site: https://studiospace-client-five-pi.vercel.app/
+- Live API: https://studiospace-server-rose.vercel.app/
+- Server repository (Express API): https://github.com/codewithsiyam/studiospace-server
 
 ## Highlights
 
